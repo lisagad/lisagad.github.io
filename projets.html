@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="stylesheet" type="text/css" href="style/reset.css">
+	<link rel="stylesheet" type="text/css" href="style/style.css">
+
+   <!-- Favicon = icone pour onglet navigateur -->
+    <link rel="icon" type="image/png" href="images/jellyfish.webp"> 
+
+	<title>projets ˚.⋆꒰১ ໒꒱⋆.˚</title>
+
+</head>
+
+<body>
+
+   <!-- Bouton Home, en haut à droite -->
+    <a class="btn-home" href="index.html">
+        <img src="images/background/button.png" alt="">
+        <span>home</span>
+    </a>
+
+    <!-- Contenu principal : liste à gauche, galerie à droite -->
+    <main class="page-projets">
+        <section class="colonne-liste">
+            <h1>projets</h1>
+
+            <ul class="liste-projets">
+                <li>
+                    <button class="projet-titre" type="button" data-projet="1">★ i'm breaking up with adobe</button>
+                    <p class="projet-texte">˚₊‧꒰ა projet fin de diplôme / UX/UI design - 2026 ໒꒱ ‧₊˚
+                    <br> 
+                    <br>I'm breaking up with Adobe est un prototype de site qui regroupe des ressources (textes, logiciels alternatifs, témoignages, etc.) pour inciter les graphistes à quitter Adobe, et les accompagner dans ce changement. Mon but était de remettre en question l'écosystème Adobe, et leur hégémonie dans le monde du design. Mais aussi, montrer qu'il était possible de vivre du graphisme sans passer par leurs logiciels.</d></p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="2">★ et si la mort n'était pas une fin ?</button>
+                    <p class="projet-texte">˚₊‧꒰ა VR - 2026 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Ce projet est une vidéo en VR qui vient présenter le tableau The Angel of Death d'Evelyn de Morgan. À travers ce projet, j'explore sa vision de la mort qu'elle interprète comme évènement doux, une nouvelle étape, et non une tragédie. 
+                </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="3">★ all we ever wanted was everything</button>
+                    <p class="projet-texte">˚₊‧꒰ა vjing / projection - 2026 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Performance live créée à l'occasion d'un workshop vjing de cinq jours, basée sur la chanson All We Ever Wanted was Everything par Bauhaus. Ce travail mélange mes photos de vacances ainsi que des petites animations 2D dessinées frame par frame. 
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="4">★ litholuminescence</button>
+                    <p class="projet-texte">˚₊‧꒰ა vjing / mapping - 2026 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Litholuminescence est un projet de vjing et mapping qui s'inspire des pierres précieuses. Il vient jouer avec des principes de symétrie, de reflet, de lumière. Le tout sur la musique Christmas Island de Depeche Mode. Ce projet était l'occasion pour moi, <a href="https://amira-portfolio.alwaysdata.net" target="_blank">Amira</a>, <a href="https://kpulerouzic.fr" target="_blank">Kpu</a> et <a href="https://juliemonziocompagnoni.fr" target="_blank">Julie</a> d'explorer le logiciel Resolume Arena.
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="5">★ muséothérapie</button>
+                    <p class="projet-texte">˚₊‧꒰ა risographie / animation - 2025 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Raconter le principe de la muséothérapie à travers une courte animation en risographie. Ce projet est né d'une collaboration fictive entre La Poste et Libération, dans laquelle il fallait raconter une bonne nouvelle. J'ai choisi de parler de la muséothérapie à travers une animation 2D dessinée à la main, inspirée par le court-métrage GiGi de Cynthia Calvi.
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="6">★ madfest</button>
+                    <p class="projet-texte">˚₊‧꒰ა typographie - 2025 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Madfest est un festival musical fictif créé à l'occasion du workshop dirigé par Robin Abreu, l'objectif étant de créer des affiches pour les artistes/groupes qui viendraient s'y produire.
+                    <br>
+                    <br> Photos → <a href="https://kpulerouzic.fr" target="_blank">Kpu</a>
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="7">★ la troisième expédition</button>
+                    <p class="projet-texte">˚₊‧꒰ა édition / réalité augmentée - 2025 ໒꒱ ‧₊˚
+                    <br>
+                    <br> La troisième expédition est une nouvelle tirée du livre Les Chroniques martiennes par Ray Bradbury. Cette édition vient doucement effacer la frontière entre réalité et folie, illustrant les personnages qui perdent peu à peu pied avec la réalité. Pour cela, je joue avec la perception en utilisant du papier calque, différents formats, mais aussi des images d'archives que j'ai modifiées et qui se déforment grâce à la réalité augmentée. 
+                    </p>
+                </li>
+
+            </ul>
+        </section>
+
+        <!-- Galeries : une par projet, cachées par défaut -->
+        <aside class="galerie" id="galerie" aria-live="polite">
+
+            <div class="projet-galerie" data-projet="1">
+                <video src="images/projets/diplome/site.mp4" autoplay loop muted playsinline></video>
+                <video src="images/projets/diplome/penpot.mp4" autoplay loop muted playsinline></video>
+                <img src="images/projets/diplome/diplome1.jpg" alt="Projet 1 — image 2">
+                <img src="images/projets/diplome/diplome2.jpg" alt="Projet 1 — image 2">
+                <img src="images/projets/diplome/diplome3.jpg" alt="Projet 1 — image 2">
+            </div>
+
+            <div class="projet-galerie" data-projet="2">
+                <img src="images/projets/la_mort/cabinet1.jpg" alt="Projet 2 — image 1">
+                <img src="images/projets/la_mort/cabinet2.jpg" alt="Projet 2 — image 1">
+                <img src="images/projets/la_mort/cabinet3.jpg" alt="Projet 2 — image 1">
+                <img src="images/projets/la_mort/cabinet4.jpg" alt="Projet 2 — image 1">
+                <img src="images/projets/la_mort/cabinet5.jpg" alt="Projet 2 — image 1">
+            </div>
+
+            <div class="projet-galerie" data-projet="4">
+                <video src="images/projets/litholuminescence/litholuminescence.mp4" autoplay loop muted playsinline></video>
+            </div>
+
+            <div class="projet-galerie" data-projet="5">
+                <video src="images/projets/museotherapie/museotherapie.mp4" autoplay loop muted playsinline></video>
+                <img src="images/projets/museotherapie/museotherapie2.png" alt="Projet 5 — image 1">
+                <img src="images/projets/museotherapie/museotherapie3.png" alt="Projet 5 — image 1">
+            </div>
+
+            <div class="projet-galerie" data-projet="6">
+                <img src="images/projets/madfest/madfest1.jpg" alt="Projet 6 — image 1">
+                <img src="images/projets/madfest/madfest2.jpg" alt="Projet 6 — image 1">
+                <img src="images/projets/madfest/madfest3.jpg" alt="Projet 6 — image 1">
+                <img src="images/projets/madfest/madfest4.jpg" alt="Projet 6 — image 1">
+            </div>
+
+            <div class="projet-galerie" data-projet="7">
+                <img src="images/projets/édition_augmentee/édition_augmentee_1.jpg" alt="Projet 7 — image 1">
+                <img src="images/projets/édition_augmentee/édition_augmentee_2.jpg" alt="Projet 7 — image 1">
+                <img src="images/projets/édition_augmentee/édition_augmentee_3.jpg" alt="Projet 7 — image 1">
+                <img src="images/projets/édition_augmentee/édition_augmentee_4.jpg" alt="Projet 7 — image 1">
+                <img src="images/projets/édition_augmentee/édition_augmentee_5.jpg" alt="Projet 7 — image 1">
+                <img src="images/projets/édition_augmentee/édition_augmentee_6.jpg" alt="Projet 7 — image 1">
+            </div>
+
+
+        </aside>
+    </main>
+
+    <!-- Aperçu grand format au survol d'une image -->
+    <div class="apercu" id="apercu">
+        <img src="" alt="">
+    </div>
+
+    <script>
+        const titres = document.querySelectorAll('.projet-titre');
+        const galeries = document.querySelectorAll('.projet-galerie');
+        const apercu = document.getElementById('apercu');
+        const apercuImg = apercu.querySelector('img');
+
+        // Affiche description + galerie d'un projet, referme les autres
+        titres.forEach(titre => {
+            titre.addEventListener('click', () => {
+                const id = titre.dataset.projet;
+                const texte = titre.nextElementSibling;
+                const dejaOuvert = texte.classList.contains('ouvert');
+
+                // Referme tout
+                document.querySelectorAll('.projet-texte.ouvert').forEach(t => t.classList.remove('ouvert'));
+                document.querySelectorAll('.projet-titre.actif').forEach(t => t.classList.remove('actif'));
+                galeries.forEach(g => g.classList.remove('visible'));
+
+                // Ouvre celui cliqué (sauf s'il était déjà ouvert)
+                if (!dejaOuvert) {
+                    texte.classList.add('ouvert');
+                    titre.classList.add('actif');
+                    document.querySelector(`.projet-galerie[data-projet="${id}"]`).classList.add('visible');
+                }
+            });
+        });
+
+
+    </script>
+
+<!-- Traînée de pixels derrière le curseur -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            // On ne crée pas un pixel à chaque micro-mouvement : un sur deux suffit
+            if (Math.random() > 0.5) return;
+
+            const pixel = document.createElement('span');
+            pixel.className = 'pixel-trainee';
+
+            // Le pixel apparaît à la position du curseur
+            pixel.style.left = e.clientX + 'px';
+            pixel.style.top = e.clientY + 'px';
+
+            // Taille et couleur aléatoires pour un rendu vivant
+            const taille = 3 + Math.random() * 4;
+            pixel.style.width = taille + 'px';
+            pixel.style.height = taille + 'px';
+            pixel.style.opacity = 0.5 + Math.random() * 0.5;
+
+            document.body.appendChild(pixel);
+
+            // On supprime le pixel une fois sa petite vie terminée
+            setTimeout(() => pixel.remove(), 800);
+        });
+    </script>
+
+</body>
+</html>

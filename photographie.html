@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="stylesheet" type="text/css" href="style/reset.css">
+	<link rel="stylesheet" type="text/css" href="style/style.css">
+
+   <!-- Favicon = icone pour onglet navigateur -->
+    <link rel="icon" type="image/png" href="images/jellyfish.webp"> 
+
+	<title>photographies ⋆˚꩜｡</title>
+
+</head>
+
+<body>
+
+   <!-- Bouton Home, en haut à droite -->
+    <a class="btn-home" href="index.html">
+        <img src="images/background/button.png" alt="">
+        <span>home</span>
+    </a>
+
+    <!-- Contenu principal : liste à gauche, galerie à droite -->
+    <main class="page-projets">
+        <section class="colonne-liste">
+            <h1>photographie</h1>
+
+            <ul class="liste-projets">
+                <li>
+                    <button class="projet-titre" type="button" data-projet="1">★ monténégro</button>
+                    <p class="projet-texte">˚₊‧꒰ა EOS 2000D - 2023 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Instant nostalgie avec une petite série photo issue de mon voyage au Monténégro.
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="2">★ cuba</button>
+                    <p class="projet-texte">˚₊‧꒰ა EOS 2000D - 2022 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Quelques photos de Cuba qui se concentrent sur l'architecture. 
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="3">★ corse</button>
+                    <p class="projet-texte">˚₊‧꒰ა EOS 2000D - 2020 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Un extrait de mon passage sur cette plage corse au coucher du soleil. 
+                    </p>
+                </li>
+
+                <li>
+                    <button class="projet-titre" type="button" data-projet="4">★ horses <3</button>
+                    <p class="projet-texte">˚₊‧꒰ა EOS 2000D - 2020 ໒꒱ ‧₊˚
+                    <br>
+                    <br> Série photo qui se concentre sur des chevaux sauvages pris en photo à Cauterets.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Galeries : une par projet, cachées par défaut -->
+        <aside class="galerie" id="galerie" aria-live="polite">
+
+            <div class="projet-galerie" data-projet="1">
+                <img src="images/photographie/montenegro_2023/montenegro1.jpg" alt="Projet 1 — image 1">
+                <img src="images/photographie/montenegro_2023/montenegro2.jpg" alt="Projet 1 — image 1">
+                <img src="images/photographie/montenegro_2023/montenegro3.jpg" alt="Projet 1 — image 1">
+                <img src="images/photographie/montenegro_2023/montenegro4.jpg" alt="Projet 1 — image 1">
+                <img src="images/photographie/montenegro_2023/montenegro5.jpg" alt="Projet 1 — image 1">
+                <img src="images/photographie/montenegro_2023/montenegro6.jpg" alt="Projet 1 — image 1">
+                <img src="images/photographie/montenegro_2023/montenegro7.jpg" alt="Projet 1 — image 1">
+            </div>
+
+            <div class="projet-galerie" data-projet="2">
+                <img src="images/photographie/cuba_2022/cuba1.jpg" alt="Projet 2 — image 1">
+                <img src="images/photographie/cuba_2022/cuba2.jpg" alt="Projet 2 — image 1">
+                <img src="images/photographie/cuba_2022/cuba3.jpg" alt="Projet 2 — image 1">
+                <img src="images/photographie/cuba_2022/cuba4.jpg" alt="Projet 2 — image 1">
+                <img src="images/photographie/cuba_2022/cuba5.jpg" alt="Projet 2 — image 1">
+                <img src="images/photographie/cuba_2022/cuba6.jpg" alt="Projet 2 — image 1">
+                <img src="images/photographie/cuba_2022/cuba7.jpg" alt="Projet 2 — image 1">
+            </div>
+
+            <div class="projet-galerie" data-projet="3">
+                <img src="images/photographie/corse_2020/corse1.jpg" alt="Projet 3 — image 1">
+                <img src="images/photographie/corse_2020/corse2.jpg" alt="Projet 3 — image 1">
+                <img src="images/photographie/corse_2020/corse3.jpg" alt="Projet 3 — image 1">
+                <img src="images/photographie/corse_2020/corse4.jpg" alt="Projet 3 — image 1">
+                <img src="images/photographie/corse_2020/corse5.jpg" alt="Projet 3 — image 1">
+                <img src="images/photographie/corse_2020/corse6.jpg" alt="Projet 3 — image 1">
+            </div>
+
+            <div class="projet-galerie" data-projet="4">
+                <img src="images/photographie/cauterets_2020/horse1.jpg" alt="Projet 4 — image 1">
+                <img src="images/photographie/cauterets_2020/horse2.jpg" alt="Projet 4 — image 2">
+                <img src="images/photographie/cauterets_2020/horse3.jpg" alt="Projet 4 — image 3">
+                <img src="images/photographie/cauterets_2020/horse4.jpg" alt="Projet 4 — image 3">
+                <img src="images/photographie/cauterets_2020/horse5.jpg" alt="Projet 4 — image 3">
+                <img src="images/photographie/cauterets_2020/horse6.jpg" alt="Projet 4 — image 3">
+            </div>
+
+            <div class="projet-galerie" data-projet="2">
+                <img src="images/test.jpg" alt="Projet 2 — image 1">
+            </div>
+        </aside>
+    </main>
+
+    <!-- Aperçu grand format au survol d'une image -->
+    <div class="apercu" id="apercu">
+        <img src="" alt="">
+    </div>
+
+    <script>
+        const titres = document.querySelectorAll('.projet-titre');
+        const galeries = document.querySelectorAll('.projet-galerie');
+        const apercu = document.getElementById('apercu');
+        const apercuImg = apercu.querySelector('img');
+
+        // Affiche description + galerie d'un projet, referme les autres
+        titres.forEach(titre => {
+            titre.addEventListener('click', () => {
+                const id = titre.dataset.projet;
+                const texte = titre.nextElementSibling;
+                const dejaOuvert = texte.classList.contains('ouvert');
+
+                // Referme tout
+                document.querySelectorAll('.projet-texte.ouvert').forEach(t => t.classList.remove('ouvert'));
+                document.querySelectorAll('.projet-titre.actif').forEach(t => t.classList.remove('actif'));
+                galeries.forEach(g => g.classList.remove('visible'));
+
+                // Ouvre celui cliqué (sauf s'il était déjà ouvert)
+                if (!dejaOuvert) {
+                    texte.classList.add('ouvert');
+                    titre.classList.add('actif');
+                    document.querySelector(`.projet-galerie[data-projet="${id}"]`).classList.add('visible');
+                }
+            });
+        });
+
+
+    </script>
+
+<!-- Traînée de pixels derrière le curseur -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            // On ne crée pas un pixel à chaque micro-mouvement : un sur deux suffit
+            if (Math.random() > 0.5) return;
+
+            const pixel = document.createElement('span');
+            pixel.className = 'pixel-trainee';
+
+            // Le pixel apparaît à la position du curseur
+            pixel.style.left = e.clientX + 'px';
+            pixel.style.top = e.clientY + 'px';
+
+            // Taille et couleur aléatoires pour un rendu vivant
+            const taille = 3 + Math.random() * 4;
+            pixel.style.width = taille + 'px';
+            pixel.style.height = taille + 'px';
+            pixel.style.opacity = 0.5 + Math.random() * 0.5;
+
+            document.body.appendChild(pixel);
+
+            // On supprime le pixel une fois sa petite vie terminée
+            setTimeout(() => pixel.remove(), 800);
+        });
+    </script>
+
+</body>
+</html>

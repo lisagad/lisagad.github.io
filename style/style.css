@@ -1,500 +1,429 @@
-/* Ajout des fonts */
+/* ============================================================
+   POLICES
+   ============================================================ */
+
 @font-face {
-  font-family: 'montserrat';
-  src: url('../fonts/montserrat/static/Montserrat-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: italic; /* Corrigé pour correspondre au style de la police */
+    font-family: 'montserrat';
+    src: url('../fonts/montserrat/Montserrat-Light.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
 }
 
 @font-face {
-  font-family: 'relationship_of_melodrame';
-  src: url('../fonts/relationship_of_melodrame/relationship-of-melodrame.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+    font-family: 'jheri';
+    src: url('../fonts/jheri_curls/Jheri\ Curls.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
 }
 
+/* ============================================================
+   VARIABLES (couleurs, espacements — à ajuster en un seul endroit)
+   ============================================================ */
+
+:root {
+    --couleur-texte: #000000;
+    --couleur-fond: #ffffff;       /* fond blanc du site */
+    --opacite-fond: 0.6;           /* opacité de l'image de fond */
+    --espacement-liens: 2rem;
+    --marge-gauche: 20rem;         /* écart gauche des textes (pages internes) */
+    --marge-pages: 12rem var(--marge-gauche); /* marge commune : haut/bas 12rem, gauche/droite 20rem */
+    --marge-home: 12rem;           /* écart gauche du menu sur la home (plus proche du bord) */
+}
+
+/* ============================================================
+   BASE + IMAGE DE FOND
+   ============================================================ */
+
+body {
+    background-color: var(--couleur-fond); /* fond blanc */
+
+    min-height: 100vh;
+    margin: 0;
+
+    color: var(--couleur-texte);
+    font-family: 'montserrat', sans-serif; /* tous les textes, titres compris */
+}
+
+/* Image de fond, commune à toutes les pages.
+   Le pseudo-élément permet de régler son opacité sans toucher au contenu,
+   qui passe par-dessus (on peut donc scroller par-dessus l'image). */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* derrière tout le contenu */
+
+    background-image: url("../images/background/ornement_fond.png");
+    background-repeat: no-repeat;
+    background-size: 45rem auto;  /* taille de l'image : ajuste librement */
+    background-position: left 40rem top 3rem; /* position : distances depuis les bords */
+
+    opacity: var(--opacite-fond);
+}
+
+/* Liens */
 a {
-    text-decoration: none; /* Retire le soulignement */
-    color: inherit; /* Hérite de la couleur du texte parent (optionnel) */
+    text-decoration: none;
+    color: inherit;
+    font-family: 'montserrat', sans-serif;
 }
 
 a:hover {
     text-decoration: underline;
 }
 
-/* Taille des paragraphes */
-p {
-    font-size: 13px;
-    font-family: 'montserrat', sans-serif;
-    line-height: 150%;
-}
 
-/* Taille des titres */
-h1 {
-    font-family: 'relationship_of_melodrame', cursive;
-    font-size: 100px; 
-    margin: 0.5em 0;
-}
 
-h2 {
-    font-family: 'relationship_of_melodrame', cursive;
-    font-size: 50px; 
-    margin: 0.5em 0;
-}
 
-h3 {
-    font-family: 'relationship_of_melodrame', cursive;
-    font-size: 25px; 
-    margin: 0.5em 0;
-}
-    
-/* Reset et base */
+/* ============================================================
+   CURSEUR PERSONNALISÉ
+   ============================================================ */
+
+/* Remplace le chemin par ton image de curseur.
+   Le "0 0" = le point "actif" du curseur (coin haut gauche de l'image).
+   Garde l'image petite (32x32 px environ) au format .png ou .cur. */
+
+/*
 body {
-    margin: 0;
-    font-family: 'montserrat', sans-serif; /* Police par défaut pour tout le site */
-    min-height: 100vh;
+    cursor: url('../images/background/curseur1.png') 0 0, auto;
+}
+*/
+
+/* Les éléments cliquables gardent un curseur cohérent :
+   réutilise la même image, ou une version "cliquée" différente si tu veux. */
+
+/*
+a,
+button,
+.projet-titre {
+    cursor: url('../images/background/curseur3.png') 0 0, pointer;
+}
+*/
+
+/* ============================================================
+   TRAÎNÉE DE PIXELS DERRIÈRE LE CURSEUR
+   ============================================================ */
+
+.pixel-trainee {
+    position: fixed;          /* se place par rapport à l'écran */
+    pointer-events: none;     /* ne bloque pas les clics en dessous */
+    z-index: 999;
+
+    background-color: var(--couleur-texte); /* pixels noirs comme le texte */
+
+    animation: pixel-fade 0.8s ease-out forwards;
+}
+
+/* Les pixels rétrécissent et disparaissent en fondu */
+@keyframes pixel-fade {
+    to {
+        transform: translateY(0.5rem) scale(0); /* tombent légèrement en s'effaçant */
+        opacity: 0;
+    }
+}
+
+
+
+
+/* ============================================================
+   HOME : TITRE + MENU (alignés à gauche, en drapeau)
+   ============================================================ */
+
+.home {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: center; /* contenu centré verticalement */
+    text-align: left;
+
+    /* Menu proche du bord gauche, mais pas collé */
+    padding: 0 var(--marge-home);
+    box-sizing: border-box;
+
+    /* Prend presque tout l'écran, laisse la place au footer */
+    min-height: 100vh;
 }
 
+.home h1 {
+    font-family: 'jheri', sans-serif;
+    font-size: 3rem;
+    margin: 0;
+}
 
-/* Navbar */
-.navbar {
-    background-color: #f8f8f8;
-    padding: 1rem 2rem;
+.sous-titre {
+    margin: 3rem 0 0;
+    font-size: 1rem;
+}
+
+/* Menu en liste verticale, en drapeau */
+.menu ul {
+    list-style: none;
+    margin: 5rem 0 0;
+    padding: 0;
+}
+
+.menu li {
+    margin: 2rem 0; /* plus d'espace entre les éléments de la liste */
+}
+
+.menu a {
+    font-size: 1rem;
+}
+
+/* ============================================================
+   LIENS EXTERNES CONTACT (bas de page)
+   ============================================================ */
+
+.liens {
+    position: absolute; /* remplacer par fixed pour le garder visible au scroll */
+    bottom: 1.5rem;
+    left: 3rem; /* plus à gauche que le menu */
+
+    display: flex;
+    gap: var(--espacement-liens);
+
+    font-size: 1rem;
+}
+
+/* ============================================================
+   PAGE PROJETS
+   ============================================================ */
+
+.page-projets {
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    /* Même calage que la home : menu proche du bord gauche, centré verticalement */
+    padding: 0 var(--marge-home);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8rem;
 }
-.nav-links {
-    display: flex;
+
+.page-projets h1 {
+    font-family: 'jheri', sans-serif;
+    font-size: 3rem; /* même taille que le titre de la home */
+    margin: 0 0 5rem; /* interligne entre titre et liste */
+}
+
+.colonne-liste {
+    flex: 1;
+}
+
+/* Liste des projets */
+.liste-projets {
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 2rem;
+    max-width: 40rem; /* évite que les textes s'étalent sur tout l'écran */
 }
-.nav-links a {
-    text-decoration: none;
-    color: #333;
-    font-size: 0.95rem;
+
+.liste-projets li {
+    margin: 1.5rem 0;
+    font-size: 0.8rem;
+    line-height: 1.2rem;
 }
-/* Bouton de langue */
-.lang-button {
+
+.projet-titre {
     background: none;
     border: none;
-    color: #333;
-    font-size: 0.95rem;
-    cursor: pointer;
-    text-decoration: none;
     padding: 0;
-}
-.lang-button:hover {
-    text-decoration: underline;
-}
-
-
-/*
-
-   ___              _                
- /'___)            ( )_              
-| (__   _      _   | ,_)   __   _ __ 
-| ,__)/'_`\  /'_`\ | |   /'__`\( '__)
-| |  ( (_) )( (_) )| |_ (  ___/| |   
-(_)  `\___/'`\___/'`\__)`\____)(_)
-
-*/
-
-
-/* Footer */
-.site-footer {
-    text-align: center; /* Centre le texte */
-    padding: 10px 0; /* Espacement vertical */
-    background-color: transparent; /* Fond transparent (ou une couleur de ton choix) */
-    width: 100%; /* Prend toute la largeur de la page */
-    position: relative; /* Position relative pour le placer sous le contenu */
-    bottom: 0; /* Aligné en bas */
-    margin-top: auto; /* Pousse le footer en bas si le contenu est court */
-}
-
-.site-footer h6 {
-    font-size: 10px; /* Taille de police de 10px */
-    margin: 0; /* Retire les marges par défaut */
-    color: #666; /* Couleur gris clair (ajuste selon ton design) */
-    font-family: 'montserrat', sans-serif; /* Utilise ta police personnalisée */
-    font-weight: normal; /* Épaisseur normale */
-}
-
-
-
-/*
- _                          
-| |                         
-| |__   ___  _ __ ___   ___ 
-| '_ \ / _ \| '_ ` _ \ / _ \
-| | | | (_) | | | | | |  __/
-|_| |_|\___/|_| |_| |_|\___|
-
-*/
-
-/* Contenu principal */
-main {
-    flex: 1;
-    padding: 6rem 3rem 6rem 3rem; /*gestion de l'espace autour du main*/
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1rem;
     text-align: left;
 }
 
-/* Section des projets */
-.projects-container {
-    display: flex;
-    align-items: center;
-    margin: 0 2rem 2rem;
-    gap: 1rem;
+.projet-titre:hover {
+    text-decoration: underline;
 }
-.projects-list {
-    display: flex;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    gap: 1rem;
-    padding: 1rem 0;
+
+.projet-titre.actif {
+    text-decoration: underline;
+}
+
+/* Description : cachée par défaut, visible quand on clique */
+.projet-texte {
+    display: none;
+    margin: 0.5rem 0 0;
+}
+
+.projet-texte.ouvert {
+    display: block;
+}
+
+/* ============================================================
+   GALERIE IMAGE + VIDÉO
+   ============================================================ */
+
+.galerie {
     flex: 1;
+    max-height: 80vh;
+    overflow-y: auto; /* scroll de haut en bas */
+
+    /* Barre de défilement masquée */
+    scrollbar-width: none;
 }
-.project-item {
-    flex: 0 0 auto;
-    width: 300px;
+
+.projet-galerie {
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
 }
-.project-image {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 4px;
+
+.projet-galerie.visible {
+    display: flex;
 }
-.project-title {
-    font-size: 12px;
+
+.projet-galerie img,
+.projet-galerie video {
+    width: 70%;
+    height: auto;
+    display: block;
+    border: solid black 2px;
+}
+
+/* ============================================================
+   BOUTON HOME
+   ============================================================ */
+
+.btn-home {
+    position: absolute;
+    top: 3rem;
+    right: 4rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+
+    color: var(--couleur-texte);
     text-align: center;
-    margin-top: 0.5rem;
-    color: #666;
+    font-size: 0.8rem;
 }
-/* Flèches de navigation */
-.arrow {
+
+.btn-home img {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+}
+
+/* ============================================================
+   IMAGE LIBRE (porte-clés en drag & drop sur la home)
+   ============================================================ */
+
+.draggable-image {
+    position: absolute; /* positionnable librement à la souris (jQuery UI) */
+    top: 5rem;          /* position de départ : en haut à droite */
+    left: 70vw;         /* distance depuis le bord gauche : à ajuster */
+    width: 27rem;       /* taille de départ : à ajuster */
+    height: auto;
+    cursor: grab;       /* curseur "main" pour signifier qu'on peut la saisir */
+    z-index: 10;
+}
+
+.draggable-image:active {
+    cursor: grabbing;
+}
+
+/* ============================================================
+   IMAGE DÉCORATIVE (lettre en haut à gauche)
+   ============================================================ */
+
+.img-lettre {
+    position: absolute;
+    cursor: pointer;
+    top: 3rem;          /* à ajuster */
+    left: 2.5rem;       /* à ajuster */
+    width: 8rem;        /* taille : à ajuster */
+    height: auto;
+    transform: rotate(-8deg); /* légère inclinaison comme sur la maquette */
+    z-index: 5;
+}
+
+/* ============================================================
+   ONGLET (image ouverte au clic sur la lettre)
+   ============================================================ */
+
+.onglet {
+    display: none; /* cachée par défaut */
+    position: fixed;
+    inset: 0;      /* couvre tout l'écran */
+    z-index: 50;
+
+    align-items: center;
+    justify-content: center;
+
+    /* background: rgba(255, 255, 255, 0.6); */
+}
+
+.onglet.ouvert {
+    display: flex;
+}
+
+.onglet img {
+    max-width: 50vw;  /* taille de l'onglet : à ajuster */
+    max-height: 80vh;
+    height: auto;
+}
+
+.onglet-fermer {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+
     background: none;
     border: none;
-    font-size: 2rem;
+    font-size: 2.5rem;
+    font-family: 'montserrat', sans-serif;
+    color: var(--couleur-texte);
     cursor: pointer;
-    color: #333;
-}
-.arrow:hover {
-    color: #000;
 }
 
-/* Style pour l'image déplaçable */
-.draggable-image {
-    width: 500px; /* Largeur fixe */
-    height: 500px; /* Hauteur fixe */
-    object-fit: cover; /* Conserve les proportions de l'image */
-    position: absolute; /* Nécessaire pour le drag and drop */
-    cursor: move; /* Curseur pour indiquer que l'image est déplaçable */
-    z-index: 10; /* Assure que l'image reste au-dessus des autres éléments */
-    top: 100px; /* Position initiale verticale */
-    left: 920px; /* Position initiale horizontale */
+.onglet-fermer:hover {
+    transform: scale(1.2); /* petit effet au survol de la croix */
 }
 
+/* ============================================================
+   PAGE ABOUT
+   ============================================================ */
 
-/*
-          _          ___  
-         | |        |__ \ 
-__      _| |__   ___   ) |
-\ \ /\ / / '_ \ / _ \ / / 
- \ V  V /| | | | (_) |_|  
-  \_/\_/ |_| |_|\___/(_)
+.page-about {
+    min-height: 100vh;
+    box-sizing: border-box;
 
-*/
-
-/* Fenêtre pop-up "Who?" */
-.who-modal {
-    display: none; /* Masquée par défaut */
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-/* Conteneur principal de la modale */
-.who-modal-content {
-    width: 900px;
-    max-width: 90%;
-    height: 530px;
-    max-height: 90vh;
-    background-color: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Conteneur flexible pour l'image et le texte */
-.who-content-wrapper {
-    display: flex;
-    height: 100%;
-    gap: 2rem;
-}
-
-/* Conteneur de l'image (à gauche) */
-.who-image-container {
-    flex: 0 0 auto;
-    width: 300px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-}
-
-/* Image en format portrait */
-.who-image {
-    width: 100%;
-    height: auto;
-    max-height: 100%;
-    object-fit: contain;
-    border-radius: 4px;
-}
-
-/* Conteneur du texte (à droite) */
-.who-text-container {
-    flex: 1;
+    /* Même calage que la home : texte proche du bord gauche, centré verticalement */
+    padding: 0 var(--marge-home);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    overflow-y: auto;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .who-content-wrapper {
-        flex-direction: column;
-        height: auto;
-    }
-    .who-image-container {
-        width: 100%;
-        height: 250px;
-    }
+.page-about h1 {
+    font-family: 'jheri', sans-serif;
+    font-size: 3rem; /* même taille que le titre de la home */
+    margin: 0 0 5rem;
 }
 
-/* Bouton de fermeture de la modale (croix) */
-.who-close-button {
+/* Texte : aligné à gauche, largeur limitée pour une bonne lisibilité */
+.texte-about {
+    max-width: 40rem;
+}
+
+.texte-about p {
+    font-size: 0.8rem;
+    line-height: 1.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.img-about {
     position: absolute;
-    top: 1rem;
-    right: 1rem; /* Positionne la croix à droite */
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #666;
-    z-index: 10; /* Assure que la croix reste au-dessus du contenu */
+    top: 20rem;    /* distance depuis le haut */
+    left: 62vw;    /* distance depuis le bord gauche */
+    width: 28rem;  /* taille */
+    height: auto;
+    cursor: grab; 
+    z-index: 5;
 }
-
-.who-close-button:hover {
-    color: #333;
-}
-
-
-
-/*
-
-                    _    
-                   | |   
-__      _____  _ __| | __
-\ \ /\ / / _ \| '__| |/ /
- \ V  V / (_) | |  |   < 
-  \_/\_/ \___/|_|  |_|\_\
-
-*/
-
-.work-main {
-    flex: 1;
-    padding: 6rem 3rem 6rem 3rem;
-    text-align: left;
-}
-
-.work-content {
-    display: flex;
-    gap: 3rem;
-    align-items: flex-start;
-}
-
-.work-list-container {
-    flex: 1;
-    max-width: 60%; /* Ajuste la largeur de la liste */
-}
-
-.work-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.work-item {
-    margin-bottom: 1rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #ddd;
-}
-
-.work-item-title {
-    font-family: 'montserrat', sans-serif;
-    font-size: 16px;
-    color: #333;
-}
-
-.work-item-title:hover {
-    text-decoration: underline;
-}
-
-/* Conteneur du GIF */
-.work-gif-container {
-    flex: 0 0 30%; /* Largeur fixe pour le conteneur */
-    display: flex;
-    justify-content: center; /* Centre le GIF horizontalement */
-    align-items: flex-start; /* Aligne en haut */
-    padding-left: 2rem; /* Espace entre la liste et le GIF */
-    position: sticky;
-}
-
-.work-gif {
-    width: 100%; /* Prend toute la largeur du conteneur */
-    max-width: 250px; /* Taille maximale */
-    height: auto; /* Garde les proportions */
-}
-
-
-
-
-/*
-______          _      _       
-| ___ \        (_)    | |      
-| |_/ / __ ___  _  ___| |_ ___ 
-|  __/ '__/ _ \| |/ _ \ __/ __|
-| |  | | | (_) | |  __/ |_\__ \
-\_|  |_|  \___/| |\___|\__|___/
-              _/ |             
-             |__/
-
-*/
-
-/* Page projet : contenu principal à gauche */
-.project-main {
-    flex: 1;
-    padding: 6rem 3rem 6rem 3rem; /*gestion de l'espace autour du main*/
-    text-align: left;
-    max-width: 50%;
-}
-
-/* Conteneur pour l'image agrandie */
-.project-large-image-container {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.9);
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-/* Taiile des images quand on clique dessus pour les avoir en grand */
-.project-large-image {
-    max-width: 55%;
-    max-height: 55%;
-    object-fit: contain;
-}
-
-.project-close-button {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2rem;
-    cursor: pointer;
-}
-
-/* Flèches de navigation pour les images agrandies */
-.project-nav-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
-    border: none;
-    color: white;
-    font-size: 2rem;
-    cursor: pointer;
-    padding: 1rem;
-    border-radius: 50%;
-    z-index: 1001;
-}
-
-.left-large-arrow {
-    left: 2rem;
-}
-
-.right-large-arrow {
-    right: 2rem;
-}
-
-.project-nav-arrow:hover {
-    background: rgba(0, 0, 0, 0.8);
-}
-
-
-/* Section des projets (page projet) */
-.project-projects-container {
-    display: flex;
-    align-items: center;
-    margin: 0 2rem 2rem;
-    gap: 1rem;
-}
-
-.project-projects-list {
-    display: flex;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    gap: 1rem;
-    padding: 1rem 0;
-    flex: 1;
-}
-
-.project-project-item {
-    flex: 0 0 auto;
-    width: auto; /* Largeur libre pour les images */
-}
-
-/* Vignettes des projets (page projet) */
-.project-project-image {
-    height: 230px;
-    width: auto;
-    object-fit: cover;
-    /* border-radius: 4px; */
-}
-
-/* Ornement en arrière plan */
-.container-ornement {
-    position: fixed;
-    right: 12%; /* modifier la distance entre l'image et le bord droit */
-    top: 47%; /* Modifier la position verticale de l'image */
-    transform: translateY(-50%); /* Centre verticalement */
-    width: 400px; /* Taille de l'image */
-    height: 500px;
-    z-index: -1; /* Pour que l'image soit en arrière-plan */
-    pointer-events: none;
-}
-
-.container-ornement img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; /* Garde les proportions sans déformation */
-    opacity: 0.7;
-}
-

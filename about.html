@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="stylesheet" type="text/css" href="style/reset.css">
+	<link rel="stylesheet" type="text/css" href="style/style.css">
+
+   <!-- Favicon = icone pour onglet navigateur -->
+    <link rel="icon" type="image/png" href="images/jellyfish.webp"> 
+
+	<title>à propos ⋆.𐙚 ̊</title>
+
+</head>
+
+<body>
+
+   <!-- Bouton Home, en haut à droite -->
+    <a class="btn-home" href="index.html">
+        <img src="images/background/button.png" alt="">
+        <span>home</span>
+    </a>
+
+<!-- Conteneur principal -->
+<main class="page-about">
+    <div class="texte-about">
+        <h1>hey . ݁⋆ ۶ৎ ݁˖ . ݁</h1>
+        <p>
+            ˚₊‧꒰ა design graphique & direction artistique ໒꒱ ‧₊˚
+            <br>
+            <br>Après l'obtention de mon <a href="https://dnmade-prevert.fr" target="_blank">DN MADE en design graphique & numérique</a> à Boulogne-Billancourt, je poursuis actuellement mes études en <a href="https://esadorleans.fr/formations/deuxieme-cycle/dnsep-design-des-media-parcours-editions/" target="_blank">Design des média</a> à l'ESAD d'Orléans.
+            <br>
+            <br>Dans mon travail, je m'intéresse à la mémoire, l'archive. J'aime mélanger les médiums, tester de nouvelles techniques, allant du format imprimé à la projection vidéo.  
+            <br>
+            <br>Je suis aussi passionnée par la photographie, l'animation, la musique. 
+            <br>
+            <br>Des trucs que j'aime : 
+                <br>★ depeche mode & and one
+                <br>★ silent hill, resident evil & alice: madness returns
+                <br>★ entretien avec un vampire & spirit
+                <br>★ le symbolisme
+            <br>
+            <br>Je m'intéresse aussi à : 
+                <br>★ la mémoire, les souvenirs, la nostalgie 
+                <br>★ l'image, l'ornement 
+                <br>★ les alternatives à Adobe
+            <br>
+            <br>Si tu veux me parler → <a href="https://www.instagram.com/lise.gad/" target="_blank">@lise.gad</a> & <a href="mailto:lisa.gadeaud@gmail.com" target="_blank">lisa.gadeaud[at]gmail.com</a>
+        </p>
+    </div>
+</main>
+
+<img class="img-about" src="images/about/about1.png" alt="Image déplaçable" id="draggable-image" class="draggable-image">
+
+
+<!-- Img Drag & Drop -->
+    <!-- jQuery -->
+    <script src="js/jquery-3.6.4.min.js"></script>
+
+    <!-- jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="js/jquery-ui.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Rend l'image déplaçable
+            $("#draggable-image").draggable();
+        });
+    </script>
+
+<!-- Traînée de pixels derrière le curseur -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            // On ne crée pas un pixel à chaque micro-mouvement : un sur deux suffit
+            if (Math.random() > 0.5) return;
+
+            const pixel = document.createElement('span');
+            pixel.className = 'pixel-trainee';
+
+            // Le pixel apparaît à la position du curseur
+            pixel.style.left = e.clientX + 'px';
+            pixel.style.top = e.clientY + 'px';
+
+            // Taille et couleur aléatoires pour un rendu vivant
+            const taille = 3 + Math.random() * 4;
+            pixel.style.width = taille + 'px';
+            pixel.style.height = taille + 'px';
+            pixel.style.opacity = 0.5 + Math.random() * 0.5;
+
+            document.body.appendChild(pixel);
+
+            // On supprime le pixel une fois sa petite vie terminée
+            setTimeout(() => pixel.remove(), 800);
+        });
+    </script>
+
+</body>
+</html>
