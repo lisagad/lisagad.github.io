@@ -35,8 +35,7 @@
 
     .home {
         align-items: center;    /* contenu centré horizontalement */
-        justify-content: flex-start; /* on part du haut */
-        padding-top: 8rem;      /* distance du menu avec le haut : à ajuster */
+        justify-content: center; /* menu bien centré verticalement */
         text-align: center;
     }
 
@@ -64,10 +63,10 @@
        sur mobile il se comporte comme une simple image fixe. */
     .draggable-image {
         top: auto;
-        bottom: 2.5rem;            /* bien en bas, sous le menu : à ajuster */
-        left: 50%;
-        transform: translateX(-50%); /* centré horizontalement */
-        width: 9rem;               /* plus petit pour ne pas chevaucher le menu */
+        bottom: 4rem;              /* un peu moins bas : à ajuster */
+        left: 62%;                 /* décalé vers la droite : à ajuster */
+        transform: none;
+        width: 9rem;
         cursor: default;
     }
 
@@ -83,9 +82,12 @@
        BOUTON HOME : EN HAUT À DROITE (inchangé, juste réduit)
        ============================================================ */
 
+    /* Bouton home : reste visible en haut à droite quand on scrolle */
     .btn-home {
+        position: fixed;
         top: 1.5rem;
         right: 1.5rem;
+        z-index: 20;
     }
 
     .btn-home img {
@@ -108,7 +110,7 @@
     }
 
     .page-projets h1 {
-        margin: 0 0 2rem;
+        margin: 0 0 3rem; /* petit espace entre le titre et la liste */
         text-align: left;
     }
 
@@ -177,7 +179,7 @@
     /* On garde le contour noir, mais pleine largeur sur mobile */
     .projet-galerie img,
     .projet-galerie video {
-        width: 100%;
+        width: 92%; /* un peu réduites : à ajuster */
         border: solid black 2px;
     }
 
@@ -191,23 +193,24 @@
     }
 
     .page-about h1 {
-        margin: 0 0 2.5rem;
+        margin: 0 0 3rem; /* petit espace entre le titre et le texte */
     }
 
     /* L'image ne se place plus en absolu : elle suit le texte,
        à la fin, dans le flux normal */
     .img-about {
         position: static;   /* revient dans le flux normal */
-        width: 100%;        /* pleine largeur de la zone de texte */
+        width: 60%;         /* plus petite : à ajuster */
         margin-top: 2.5rem; /* espace après le texte */
     }
 
     /* ============================================================
        LIENS EXTERNES SURLIGNÉS EN VIOLET CLAIR
-       (liens qui quittent le site : réseaux sociaux)
+       (tous les liens qui quittent le site : réseaux sociaux,
+       youtube, portfolios cités...)
        ============================================================ */
 
-    .liens a[target="_blank"] {
+    a[target="_blank"] {
         background-color: #e6d4fa; /* violet clair : ajuste si tu veux */
         padding: 0.05rem 0.15rem;  /* surlignage fin, collé au texte */
         border-radius: 0;          /* pas de bords arrondis */
