@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="style/mobile.css">
 
    <!-- Favicon = icone pour onglet navigateur -->
-    <link rel="icon" type="image/png" href="images/jellyfish.webp"> 
+    <link rel="icon" type="image/png" href="images/jellyfish.webp">
 
 	<title>carnet de croquis ⋆˙⟡</title>
 
@@ -47,16 +47,17 @@
             </ul>
         </section>
 
-        <!-- Galeries : une par projet, cachées par défaut -->
+        <!-- Galeries : une par projet, cachées par défaut.
+             Sur mobile, le script les déplace sous le texte de chaque projet. -->
         <aside class="galerie" id="galerie" aria-live="polite">
             <div class="projet-galerie" data-projet="1">
-                <img src="images/test.jpg" alt="Projet 2 — image 1">
-                <img src="images/test.jpg" alt="Projet 2 — image 2">
-                <img src="images/test.jpg" alt="Projet 2 — image 2">
+                <img src="images/test.jpg" alt="Projet 1 — image 1">
+                <img src="images/test.jpg" alt="Projet 1 — image 2">
+                <img src="images/test.jpg" alt="Projet 1 — image 3">
             </div>
 
             <div class="projet-galerie" data-projet="2">
-                <img src="images/test.jpg" alt="Projet 3 — image 1">
+                <img src="images/test.jpg" alt="Projet 2 — image 1">
             </div>
         </aside>
     </main>
@@ -71,29 +72,48 @@
         const galeries = document.querySelectorAll('.projet-galerie');
         const apercu = document.getElementById('apercu');
         const apercuImg = apercu.querySelector('img');
+        const galerieAside = document.getElementById('galerie');
 
         // Affiche description + galerie d'un projet, referme les autres
         titres.forEach(titre => {
             titre.addEventListener('click', () => {
                 const id = titre.dataset.projet;
                 const texte = titre.nextElementSibling;
+                const li = titre.closest('li');
                 const dejaOuvert = texte.classList.contains('ouvert');
 
                 // Referme tout
                 document.querySelectorAll('.projet-texte.ouvert').forEach(t => t.classList.remove('ouvert'));
                 document.querySelectorAll('.projet-titre.actif').forEach(t => t.classList.remove('actif'));
                 galeries.forEach(g => g.classList.remove('visible'));
+                document.querySelectorAll('.liste-projets li.deplie').forEach(l => l.classList.remove('deplie'));
 
                 // Ouvre celui cliqué (sauf s'il était déjà ouvert)
                 if (!dejaOuvert) {
                     texte.classList.add('ouvert');
                     titre.classList.add('actif');
+                    li.classList.add('deplie'); // retourne la flèche vers le haut
                     document.querySelector(`.projet-galerie[data-projet="${id}"]`).classList.add('visible');
                 }
             });
         });
 
+        // ---- MOBILE : déplace chaque galerie sous le texte de son projet ----
+        function placerGaleries() {
+            const mobile = window.matchMedia('(max-width: 48rem)').matches;
 
+            galeries.forEach(galerie => {
+                if (mobile) {
+                    const li = document.querySelector(`.liste-projets li:has(.projet-titre[data-projet="${galerie.dataset.projet}"])`);
+                    if (li && galerie.parentElement !== li) li.appendChild(galerie);
+                } else {
+                    if (galerie.parentElement !== galerieAside) galerieAside.appendChild(galerie);
+                }
+            });
+        }
+
+        placerGaleries();
+        window.addEventListener('resize', placerGaleries);
     </script>
 
 <!-- Traînée de pixels derrière le curseur -->

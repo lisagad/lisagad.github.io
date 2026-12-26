@@ -35,8 +35,9 @@
 
     .home {
         align-items: center;    /* contenu centré horizontalement */
+        justify-content: flex-start; /* on part du haut */
+        padding-top: 8rem;      /* distance du menu avec le haut : à ajuster */
         text-align: center;
-        padding: 0 var(--marge-home);
     }
 
     .menu ul {
@@ -63,10 +64,10 @@
        sur mobile il se comporte comme une simple image fixe. */
     .draggable-image {
         top: auto;
-        bottom: 8rem;              /* vers le bas : à ajuster */
+        bottom: 2.5rem;            /* bien en bas, sous le menu : à ajuster */
         left: 50%;
         transform: translateX(-50%); /* centré horizontalement */
-        width: 12rem;
+        width: 9rem;               /* plus petit pour ne pas chevaucher le menu */
         cursor: default;
     }
 
@@ -208,7 +209,7 @@
 
     .liens a[target="_blank"] {
         background-color: #e6d4fa; /* violet clair : ajuste si tu veux */
-        padding: 0.2rem 0.6rem;
-        border-radius: 0.4rem;
+        padding: 0.05rem 0.15rem;  /* surlignage fin, collé au texte */
+        border-radius: 0;          /* pas de bords arrondis */
     }
 }
