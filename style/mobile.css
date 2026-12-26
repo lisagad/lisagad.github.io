@@ -1,0 +1,214 @@
+/* ============================================================
+   MOBILE.CSS — Responsive téléphone
+   À charger APRÈS style.css dans chaque page :
+
+   <link rel="stylesheet" type="text/css" href="style/style.css">
+   <link rel="stylesheet" type="text/css" href="style/mobile.css">
+
+   Tout ce qui est ici ne s'applique qu'aux écrans ≤ 48rem de large
+   (téléphones et petites fenêtres).
+   ============================================================ */
+
+@media (max-width: 48rem) {
+
+    /* ============================================================
+       MARGES COMMUNES (réduites pour le petit écran)
+       ============================================================ */
+
+    :root {
+        --marge-gauche: 2rem;  /* marge gauche des textes sur mobile */
+        --marge-home: 2rem;    /* même marge partout */
+    }
+
+    /* ============================================================
+       IMAGE DE FOND (ornement) : légèrement vers la gauche
+       ============================================================ */
+
+    body::before {
+        background-size: 25rem auto;               /* taille réduite */
+        background-position: left -4rem top 6rem;  /* décalée vers la gauche */
+    }
+
+    /* ============================================================
+       HOME : MENU EN COLONNE, CENTRÉ AU MILIEU
+       ============================================================ */
+
+    .home {
+        align-items: center;    /* contenu centré horizontalement */
+        text-align: center;
+        padding: 0 var(--marge-home);
+    }
+
+    .menu ul {
+        margin-top: 3rem;
+    }
+
+    /* ============================================================
+       LIENS RÉSEAUX SOCIAUX : CENTRÉS EN BAS
+       ============================================================ */
+
+    .liens {
+        left: 0;
+        right: 0;
+        justify-content: center; /* centrés au milieu */
+        gap: 1.5rem;
+    }
+
+    /* ============================================================
+       IMAGES DÉCORATIVES DE LA HOME
+       ============================================================ */
+
+    /* Porte-clés : vers le bas de l'écran.
+       Le drag & drop jQuery UI ne fonctionne pas au doigt :
+       sur mobile il se comporte comme une simple image fixe. */
+    .draggable-image {
+        top: auto;
+        bottom: 8rem;              /* vers le bas : à ajuster */
+        left: 50%;
+        transform: translateX(-50%); /* centré horizontalement */
+        width: 12rem;
+        cursor: default;
+    }
+
+    /* Enveloppe : vers le haut */
+    .img-lettre {
+        top: 1.5rem;
+        left: 1.5rem;
+        width: 5rem;
+        transform: rotate(-8deg);
+    }
+
+    /* ============================================================
+       BOUTON HOME : EN HAUT À DROITE (inchangé, juste réduit)
+       ============================================================ */
+
+    .btn-home {
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .btn-home img {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* ============================================================
+       PAGES PROJETS / PHOTOGRAPHIE / ILLUSTRATION
+       (tout en colonne, projets dépliables)
+       ============================================================ */
+
+    .page-projets {
+        flex-direction: column;   /* liste au-dessus, galeries en dessous */
+        align-items: stretch;
+        justify-content: flex-start; /* on part du haut, la page peut défiler */
+        gap: 2rem;
+        padding: 6rem var(--marge-gauche) 7rem; /* 6rem en haut pour laisser la place au bouton home */
+        min-height: 100vh;
+    }
+
+    .page-projets h1 {
+        margin: 0 0 2rem;
+        text-align: left;
+    }
+
+    /* La colonne de droite ne scroll plus toute seule :
+       c'est la page entière qui défile. */
+    .galerie {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* --- Liste : projets séparés par des lignes --- */
+
+    .liste-projets {
+        max-width: none; /* occupe la largeur, la marge vient du padding de la page */
+    }
+
+    .liste-projets li {
+        margin: 0;
+        padding: 1.2rem 0;
+
+        border-bottom: 1px solid var(--couleur-texte); /* ligne entre les projets */
+        /* les lignes ne touchent pas les bords : elles s'arrêtent
+           à la marge de la page (padding de .page-projets) */
+    }
+
+    .liste-projets li:first-child {
+        border-top: 1px solid var(--couleur-texte); /* ligne au-dessus du premier projet */
+    }
+
+    /* --- Titre de projet : nom à gauche, flèche à droite --- */
+
+    .projet-titre {
+        display: flex;              /* nom et flèche sur la même ligne */
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 0;
+    }
+
+    /* La flèche : vers le bas quand le projet est replié */
+    .projet-titre::after {
+        content: "▾";
+        font-size: 1rem;
+        transition: transform 0.25s ease;
+    }
+
+    /* Quand le projet est déplié, la flèche se retourne vers le haut */
+    .liste-projets li.deplie .projet-titre::after {
+        transform: rotate(180deg);
+    }
+
+    .projet-texte {
+        text-align: left;
+        line-height: 1.4rem;
+    }
+
+    /* Images et vidéos : sous le texte du projet déplié.
+       Chaque .projet-galerie doit être à l'intérieur de son <li>
+       (voir la petite fonction JS donnée à côté). */
+    .projet-galerie {
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    /* On garde le contour noir, mais pleine largeur sur mobile */
+    .projet-galerie img,
+    .projet-galerie video {
+        width: 100%;
+        border: solid black 2px;
+    }
+
+    /* ============================================================
+       PAGE ABOUT : TEXTE À GAUCHE AVEC MARGE, IMAGE À LA FIN
+       ============================================================ */
+
+    .page-about {
+        justify-content: flex-start; /* on part du haut */
+        padding: 6rem var(--marge-gauche) 5rem;
+    }
+
+    .page-about h1 {
+        margin: 0 0 2.5rem;
+    }
+
+    /* L'image ne se place plus en absolu : elle suit le texte,
+       à la fin, dans le flux normal */
+    .img-about {
+        position: static;   /* revient dans le flux normal */
+        width: 100%;        /* pleine largeur de la zone de texte */
+        margin-top: 2.5rem; /* espace après le texte */
+    }
+
+    /* ============================================================
+       LIENS EXTERNES SURLIGNÉS EN VIOLET CLAIR
+       (liens qui quittent le site : réseaux sociaux)
+       ============================================================ */
+
+    .liens a[target="_blank"] {
+        background-color: #e6d4fa; /* violet clair : ajuste si tu veux */
+        padding: 0.2rem 0.6rem;
+        border-radius: 0.4rem;
+    }
+}

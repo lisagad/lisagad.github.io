@@ -6,9 +6,10 @@
 
 	<link rel="stylesheet" type="text/css" href="style/reset.css">
 	<link rel="stylesheet" type="text/css" href="style/style.css">
+    <link rel="stylesheet" type="text/css" href="style/mobile.css">
 
    <!-- Favicon = icone pour onglet navigateur -->
-    <link rel="icon" type="image/png" href="images/jellyfish.webp"> 
+    <link rel="icon" type="image/png" href="images/jellyfish.webp">
 
 	<title>projets ˚.⋆꒰১ ໒꒱⋆.˚</title>
 
@@ -31,17 +32,17 @@
                 <li>
                     <button class="projet-titre" type="button" data-projet="1">★ i'm breaking up with adobe</button>
                     <p class="projet-texte">˚₊‧꒰ა projet fin de diplôme / UX/UI design - 2026 ໒꒱ ‧₊˚
-                    <br> 
+                    <br>
                     <br>i'm breaking up with adobe est un prototype de site qui regroupe des ressources (textes, logiciels alternatifs, témoignages, etc.) pour inciter les graphistes à quitter adobe, et les accompagner dans ce changement. mon but était de remettre en question l'écosystème adobe, et leur hégémonie dans le monde du design. mais aussi, montrer qu'il était possible de vivre du graphisme sans passer par leurs logiciels.
                     <br>
-                    <br>໒꒰ྀི๑• ༝ •๑꒱ྀི১ voir la vidéo du site en grand → <a href="https://youtu.be/8-XrOz9jlow" target="_blank">clique ici.</a></d></p>
+                    <br>໒꒰ྀི๑• ༝ •๑꒱ྀི১ voir la vidéo du site en grand → <a href="https://youtu.be/8-XrOz9jlow" target="_blank">clique ici.</a></p>
                 </li>
 
                 <li>
                     <button class="projet-titre" type="button" data-projet="2">★ et si la mort n'était pas une fin ?</button>
                     <p class="projet-texte">˚₊‧꒰ა VR - 2026 ໒꒱ ‧₊˚
                     <br>
-                    <br>ce projet est une vidéo en VR qui vient présenter le tableau the angel of death d'evelyn de morgan. à travers ce projet, j'explore sa vision de la mort qu'elle interprète comme évènement doux, une nouvelle étape, et non une tragédie. 
+                    <br>ce projet est une vidéo en VR qui vient présenter le tableau the angel of death d'evelyn de morgan. à travers ce projet, j'explore sa vision de la mort qu'elle interprète comme évènement doux, une nouvelle étape, et non une tragédie.
                 </p>
                 </li>
 
@@ -49,7 +50,7 @@
                     <button class="projet-titre" type="button" data-projet="3">★ all we ever wanted was everything</button>
                     <p class="projet-texte">˚₊‧꒰ა vjing / projection - 2026 ໒꒱ ‧₊˚
                     <br>
-                    <br>performance live créée à l'occasion d'un workshop vjing de cinq jours, basée sur la chanson all we ever wanted was everything par bauhaus. ce travail mélange mes photos de vacances ainsi que des petites animations 2D dessinées frame par frame.
+                    <br>performance live créée à l'occasion d'un workshop vjing de cinq jours, basée sur la chanson all we ever wanted was everything par bauhaus. ce travail mélange mes photos de vacances ainsi que des petites animations 2D dessinées frame par frame.
                     <br>
                     <br>໒꒰ྀི๑• ༝ •๑꒱ྀི১ voir la vidéo en entier → <a href="https://youtu.be/RJmu9rFB7K0" target="_blank">clique ici.</a>
                     </p>
@@ -87,14 +88,15 @@
                     <button class="projet-titre" type="button" data-projet="7">★ la troisième expédition</button>
                     <p class="projet-texte">˚₊‧꒰ა édition / réalité augmentée - 2025 ໒꒱ ‧₊˚
                     <br>
-                    <br> la troisième expédition est une nouvelle tirée du livre les chroniques martiennes par ray bradbury. cette édition vient doucement effacer la frontière entre réalité et folie, illustrant les personnages qui perdent peu à peu pied avec la réalité. pour cela, je joue avec la perception en utilisant du papier calque, différents formats, mais aussi des images d'archives que j'ai modifiées et qui se déforment grâce à la réalité augmentée. 
+                    <br> la troisième expédition est une nouvelle tirée du livre les chroniques martiennes par ray bradbury. cette édition vient doucement effacer la frontière entre réalité et folie, illustrant les personnages qui perdent peu à peu pied avec la réalité. pour cela, je joue avec la perception en utilisant du papier calque, différents formats, mais aussi des images d'archives que j'ai modifiées et qui se déforment grâce à la réalité augmentée.
                     </p>
                 </li>
 
             </ul>
         </section>
 
-        <!-- Galeries : une par projet, cachées par défaut -->
+        <!-- Galeries : une par projet, cachées par défaut.
+             Sur mobile, le script les déplace sous le texte de chaque projet. -->
         <aside class="galerie" id="galerie" aria-live="polite">
 
             <div class="projet-galerie" data-projet="1">
@@ -166,29 +168,52 @@
         const galeries = document.querySelectorAll('.projet-galerie');
         const apercu = document.getElementById('apercu');
         const apercuImg = apercu.querySelector('img');
+        const galerieAside = document.getElementById('galerie');
 
         // Affiche description + galerie d'un projet, referme les autres
         titres.forEach(titre => {
             titre.addEventListener('click', () => {
                 const id = titre.dataset.projet;
                 const texte = titre.nextElementSibling;
+                const li = titre.closest('li');
                 const dejaOuvert = texte.classList.contains('ouvert');
 
                 // Referme tout
                 document.querySelectorAll('.projet-texte.ouvert').forEach(t => t.classList.remove('ouvert'));
                 document.querySelectorAll('.projet-titre.actif').forEach(t => t.classList.remove('actif'));
                 galeries.forEach(g => g.classList.remove('visible'));
+                document.querySelectorAll('.liste-projets li.deplie').forEach(l => l.classList.remove('deplie'));
 
                 // Ouvre celui cliqué (sauf s'il était déjà ouvert)
                 if (!dejaOuvert) {
                     texte.classList.add('ouvert');
                     titre.classList.add('actif');
+                    li.classList.add('deplie'); // retourne la flèche vers le haut
                     document.querySelector(`.projet-galerie[data-projet="${id}"]`).classList.add('visible');
                 }
             });
         });
 
+        // ---- MOBILE : déplace chaque galerie sous le texte de son projet ----
+        // Sur ordinateur, les galeries restent dans la colonne de droite.
+        // Sur téléphone (écran ≤ 48rem), chaque galerie est glissée dans son <li>,
+        // juste après le texte, pour apparaitre sous le texte déplié.
+        function placerGaleries() {
+            const mobile = window.matchMedia('(max-width: 48rem)').matches;
 
+            galeries.forEach(galerie => {
+                if (mobile) {
+                    const li = document.querySelector(`.liste-projets li:has(.projet-titre[data-projet="${galerie.dataset.projet}"])`);
+                    if (li && galerie.parentElement !== li) li.appendChild(galerie);
+                } else {
+                    if (galerie.parentElement !== galerieAside) galerieAside.appendChild(galerie);
+                }
+            });
+        }
+
+        // Au chargement et à chaque changement de taille de fenêtre
+        placerGaleries();
+        window.addEventListener('resize', placerGaleries);
     </script>
 
 <!-- Traînée de pixels derrière le curseur -->
