@@ -27,7 +27,7 @@
     body::before {
         background-size: 35rem auto;               /* plus grande = plus zoomée : à ajuster */
         background-position: left -4rem top 6rem;  /* décalée vers la gauche */
-        opacity: 0.5;                              /* opacité réduite sur mobile */
+        opacity: 0.3;                              /* opacité réduite sur mobile */
     }
 
     /* ============================================================
@@ -226,7 +226,7 @@
     .img-about {
         position: static;
         display: block;
-        margin: 0.8rem auto 0; /* petit espace après le texte + centrée */
+        margin: 0.5rem auto 0; /* petit espace après le texte + centrée */
         top: auto;
         left: auto;
         width: 60%;            /* plus petite : à ajuster */
