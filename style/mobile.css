@@ -30,6 +30,30 @@
     }
 
     /* ============================================================
+       BOUTON HOME : FIXE EN HAUT À DROITE, TOUJOURS VISIBLE
+       Règle placée en premier et z-index très élevé pour passer
+       au-dessus de tout (porte-clés, image about, onglet...)
+       ============================================================ */
+
+    .btn-home {
+        position: fixed !important;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 9999;
+
+        gap: 0.4rem;                /* moins d'espace entre l'image et "home" */
+
+        background-color: #ffffff;  /* petit fond blanc derrière le mot */
+        padding: 0.2rem 0.5rem;
+        border-radius: 0.4rem;
+    }
+
+    .btn-home img {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* ============================================================
        HOME : MENU EN COLONNE, CENTRÉ AU MILIEU
        ============================================================ */
 
@@ -37,6 +61,7 @@
         align-items: center;    /* contenu centré horizontalement */
         justify-content: center; /* menu bien centré verticalement */
         text-align: center;
+        padding: 0 var(--marge-home);
     }
 
     .menu ul {
@@ -58,10 +83,10 @@
        IMAGES DÉCORATIVES DE LA HOME
        ============================================================ */
 
-    /* Porte-clés : vers le bas de l'écran.
+    /* Porte-clés : vers le bas de l'écran, décalé à droite.
        Le drag & drop jQuery UI ne fonctionne pas au doigt :
        sur mobile il se comporte comme une simple image fixe. */
-    .draggable-image {
+    .home ~ .draggable-image {
         top: auto;
         bottom: 4rem;              /* un peu moins bas : à ajuster */
         left: 62%;                 /* décalé vers la droite : à ajuster */
@@ -79,27 +104,18 @@
     }
 
     /* ============================================================
-       BOUTON HOME : EN HAUT À DROITE (inchangé, juste réduit)
+       ONGLET DE LA HOME : image plus grande, croix plus petite
        ============================================================ */
 
-    /* Bouton home : reste visible en haut à droite quand on scrolle.
-       z-index élevé pour passer au-dessus des images (porte-clés, about). */
-    .btn-home {
-        position: fixed;
-        top: 1.5rem;
-        right: 1.5rem;
-        z-index: 100;
-
-        gap: 0.4rem;                /* moins d'espace entre l'image et "home" */
-
-        background-color: #ffffff;  /* petit fond blanc derrière le mot */
-        padding: 0.2rem 0.5rem;
-        border-radius: 0.4rem;
+    .onglet img {
+        max-width: 90vw;   /* presque toute la largeur de l'écran */
+        max-height: 70vh;
     }
 
-    .btn-home img {
-        width: 3rem;
-        height: 3rem;
+    .onglet-fermer {
+        font-size: 1.5rem; /* croix plus petite sur mobile */
+        top: 1rem;
+        right: 1.5rem;
     }
 
     /* ============================================================
@@ -176,17 +192,17 @@
     }
 
     /* Images et vidéos : sous le texte du projet déplié.
-       Chaque .projet-galerie doit être à l'intérieur de son <li>
-       (voir la petite fonction JS donnée à côté). */
+       Chaque .projet-galerie est déplacée dans son <li> par le script. */
     .projet-galerie {
         gap: 1.5rem;
         margin-top: 1rem;
     }
 
-    /* On garde le contour noir, mais pleine largeur sur mobile */
+    /* On garde le contour noir, images réduites et centrées */
     .projet-galerie img,
     .projet-galerie video {
         width: 92%; /* un peu réduites : à ajuster */
+        margin: 0 auto;
         border: solid black 2px;
     }
 
@@ -204,18 +220,30 @@
     }
 
     /* L'image ne se place plus en absolu : elle suit le texte,
-       à la fin, dans le flux normal */
+       à la fin, centrée. Ces règles passent après .draggable-image
+       pour annuler son positionnement absolu sur mobile. */
     .img-about {
-        position: static;   /* revient dans le flux normal */
+        position: static;
         display: block;
         margin: 2.5rem auto 0; /* espace après le texte + centrée */
-        width: 60%;         /* plus petite : à ajuster */
+        top: auto;
+        left: auto;
+        width: 60%;            /* plus petite : à ajuster */
+        cursor: default;
+    }
+
+    /* Sécurité : jQuery UI ajoute du style inline au drag.
+       On garde l'image dans le flux centré sur mobile. */
+    .img-about.ui-draggable-dragging {
+        position: static;
+        margin: 2.5rem auto 0;
     }
 
     /* ============================================================
        LIENS EXTERNES SURLIGNÉS EN VIOLET CLAIR
-       (tous les liens qui quittent le site : réseaux sociaux,
-       youtube, portfolios cités...)
+       (déjà dans style.css, gardé ici si tu préfères gérer
+       le surlignage uniquement sur mobile : supprime cette règle
+       ou celle de style.css selon ton choix)
        ============================================================ */
 
     a[target="_blank"] {

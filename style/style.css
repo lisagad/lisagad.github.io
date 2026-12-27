@@ -72,6 +72,13 @@ a:hover {
     text-decoration: underline;
 }
 
+/* Liens externes (qui quittent le site) : surlignés en violet clair */
+a[target="_blank"] {
+    background-color: #e6d4fa; /* violet clair : ajuste si tu veux */
+    padding: 0.05rem 0.15rem;  /* surlignage fin, collé au texte */
+    border-radius: 0;          /* pas de bords arrondis */
+}
+
 
 
 
@@ -282,6 +289,7 @@ button,
     width: 70%;
     height: auto;
     display: block;
+    margin: 0 auto; /* images centrées dans la galerie */
     border: solid black 2px;
 }
 
@@ -424,6 +432,6 @@ button,
     left: 62vw;    /* distance depuis le bord gauche */
     width: 28rem;  /* taille */
     height: auto;
-    cursor: grab; 
+    cursor: grab;
     z-index: 5;
 }
