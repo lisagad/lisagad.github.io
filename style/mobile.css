@@ -70,10 +70,10 @@
         cursor: default;
     }
 
-    /* Enveloppe : vers le haut */
+    /* Enveloppe : vers le haut, mais moins collée à l'angle */
     .img-lettre {
-        top: 1.5rem;
-        left: 1.5rem;
+        top: 3rem;
+        left: 3rem;
         width: 5rem;
         transform: rotate(-8deg);
     }
@@ -82,12 +82,19 @@
        BOUTON HOME : EN HAUT À DROITE (inchangé, juste réduit)
        ============================================================ */
 
-    /* Bouton home : reste visible en haut à droite quand on scrolle */
+    /* Bouton home : reste visible en haut à droite quand on scrolle.
+       z-index élevé pour passer au-dessus des images (porte-clés, about). */
     .btn-home {
         position: fixed;
         top: 1.5rem;
         right: 1.5rem;
-        z-index: 20;
+        z-index: 100;
+
+        gap: 0.4rem;                /* moins d'espace entre l'image et "home" */
+
+        background-color: #ffffff;  /* petit fond blanc derrière le mot */
+        padding: 0.2rem 0.5rem;
+        border-radius: 0.4rem;
     }
 
     .btn-home img {
@@ -200,8 +207,9 @@
        à la fin, dans le flux normal */
     .img-about {
         position: static;   /* revient dans le flux normal */
+        display: block;
+        margin: 2.5rem auto 0; /* espace après le texte + centrée */
         width: 60%;         /* plus petite : à ajuster */
-        margin-top: 2.5rem; /* espace après le texte */
     }
 
     /* ============================================================
